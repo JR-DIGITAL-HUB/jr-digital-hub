@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JR Digital Hub - Your Trusted Digital Partner</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1a1a1a;
+      overflow-x: hidden;
+    }
+
+    /* নেভিগেশন বার ও ডানপাশে ৩ লাইনের মেনু */
+    header {
+      background-color: #070d17;
+      color: #ffffff;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.25);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    .header-title span {
+      color: #FF6B00;
+    }
+
+    .menu-icon {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 5px;
+    }
+
+    .menu-icon span {
+      width: 30px;
+      height: 3.5px;
+      background-color: #FF6B00;
+      border-radius: 2px;
+    }
+
+    nav {
+      display: none;
+      flex-direction: column;
+      background-color: #0c1626;
+      position: absolute;
+      top: 64px;
+      right: 0;
+      width: 100%;
+      text-align: center;
+      padding: 15px 0;
+      border-bottom: 2px solid #FF6B00;
+    }
+
+    nav.active {
+      display: flex;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    nav a:hover {
+      color: #FF6B00;
+    }
+
+    /* কালো, গাঢ় নীল ও কমলা রঙের আধুনিক মিশ্র ব্যাকগ্রাউন্ড (কোনো ব্যানার ছবি লাগবে না) */
+    .hero-banner {
+      background: 
+        radial-gradient(circle at 85% 15%, rgba(255, 107, 0, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(14, 116, 144, 0.25) 0%, transparent 50%),
+        linear-gradient(145deg, #05080f 0%, #0a192f 55%, #12101c 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 55px 5% 65px 5%;
+    }
+
+    /* আপনার আগের পছন্দের বর্গাকার লোগোর জায়গা (500x500 px) */
+    .center-logo-box {
+      width: 135px;
+      height: 135px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 3px dashed #FF6B00;
+      border-radius: 22px;
+      margin: 0 auto 18px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .center-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .brand-main-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #FF6B00;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .hero-banner h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .hero-banner p {
+      font-size: 15.5px;
+      color: #dbeafe;
+      margin-bottom: 12px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      margin: 26px 0;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #FF6B00;
+      color: #ffffff;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border: 2px solid #FF6B00;
+      padding: 10px 22px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .hero-tagline {
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+    }
+    /* দ্বিতীয় ছবির হুবহু সেকশন: Our Milestones at a Glance */
+    .milestones-section {
+      background: linear-gradient(180deg, #0b1322 0%, #060a12 100%);
+      color: #ffffff;
+      padding: 50px 5%;
+      text-align: center;
+      border-top: 1px solid rgba(255, 107, 0, 0.25);
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.15);
+      border: 1px solid #FF6B00;
+      color: #FF8C24;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .milestones-section h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .milestones-section p.sub {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 28px;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .milestone-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .m-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .m-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .m-info h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FF6B00;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .m-info span {
+      font-size: 13px;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    /* পুরনো ধাপ ২, ৩ ও ৪-এর সাধারণ সেকশন স্টাইল */
+    section {
+      padding: 50px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section-header {
+      padding: 0 5%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0A192F;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background-color: #FF6B00;
+      display: block;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    .photo-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      width: 100vw;
+      margin-bottom: 25px;
+      scrollbar-width: none;
+    }
+
+    .photo-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-item {
+      min-width: 100vw;
+      height: 360px;
+      scroll-snap-align: start;
+      position: relative;
+      background-color: #0A192F;
+    }
+
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(10, 25, 47, 0.8);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .section-content {
+      padding: 0 5%;
+    }
+
+    .section-subtitle {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FF6B00;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: #374151;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      background-color: #f8fafc;
+      border-left: 4px solid #FF6B00;
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #1f2937;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .feature-list li strong {
+      color: #0A192F;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header>
+    <div class="header-title">JR <span>Digital Hub</span></div>
+    <div class="menu-icon" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+       <nav id="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="services.html">Our Services</a>
+      <a href="portfolio.html">Our Portfolio</a>
+      <a href="mission.html">Our Mission</a>
+      <a href="why-us.html">Why Choose Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+     
+  </header>
+
+  <!-- HOME ব্যানার (শুধু logo.png বসাবেন, কোনো ব্যানার ছবি লাগবে না) -->
+  <div id="home" class="hero-banner">
+    <div class="center-logo-box">
+      <img src="logo.png" alt="Your Logo Here">
+    </div>
+    <div class="brand-main-name">JR Digital Hub</div>
+    
+    <h1>We Build Your Digital Future.</h1>
+    <p>We create modern websites, mobile apps and creative designs for schools, madrasas, colleges and businesses.</p>
+    <p>Our goal is to make digital services affordable and accessible to everyone.</p>
+    
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-secondary">Contact Us</a>
+    </div>
+
+    <div class="hero-tagline">Affordable Price. Quality Work. Better Future.</div>
+  </div>
+
+  <!-- দ্বিতীয় ছবির হুবহু সেকশন: Our Milestones at a Glance -->
+  <div id="milestones" class="milestones-section">
+    <div class="pill-badge">• WHY CHOOSE US •</div>
+    <h2>Our Milestones at a Glance</h2>
+    <p class="sub">Delivering Excellence Worldwide</p>
+
+    <div class="milestone-grid">
+      <!-- কার্ড ১: 10+ Demo & Live Projects -->
+      <div class="m-card">
+        <div class="m-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <polyline points="9 8 7 10 9 12" stroke="#FF6B00"/>
+            <polyline points="15 8 17 10 15 12" stroke="#FF6B00"/>
+            <line x1="13" y1="7" x2="11" y2="13" stroke="#FF6B00"/>
+          </svg>
+        </div>
+        <div class="m-info">
+          <h3>10+</h3>
+          <span>Demo & Live Projects</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ২: 2+ Years Experience -->
+      <div class="m-card">
+        <div class="m-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/>
+            <polygon points="12 5 13 7 15 7.3 13.5 8.7 13.8 10.7 12 9.7 10.2 10.7 10.5 8.7 9 7.3 11 7 12 5" stroke="#FF6B00"/>
+            <polyline points="8.5 13.5 7 21 12 18.5 17 21 15.5 13.5" stroke="#FF6B00"/>
+          </svg>
+        </div>
+        <div class="m-info">
+          <h3>2+</h3>
+          <span>Years Experience</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৩: 100% Client Satisfaction -->
+      <div class="m-card">
+        <div class="m-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 13.2 4.5 16 4.9 14 6.8 14.5 9.5 12 8.2 9.5 9.5 10 6.8 8 4.9 10.8 4.5 12 2" stroke="#FF6B00"/>
+            <path d="M18 11l-4-2-4 2-4-2v7l6 4 6-4v-7z"/>
+            <path d="M9 14l2 2 4-4" stroke="#FF6B00"/>
+          </svg>
+        </div>
+        <div class="m-info">
+          <h3>100%</h3>
+          <span>Client Satisfaction</span>
+        </div>
+      </div>
+
+      <!-- কার্ড ৪: 24/7 Dedicated Support -->
+      <div class="m-card">
+        <div class="m-icon">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 13v-1a8 8 0 0 1 16 0v1"/>
+            <rect x="2" y="13" width="4" height="6" rx="2" stroke="#FF6B00"/>
+            <rect x="18" y="13" width="4" height="6" rx="2" stroke="#FF6B00"/>
+            <path d="M20 19v1a2 2 0 0 1-2 2h-5" stroke="#FF6B00"/>
+          </svg>
+        </div>
+        <div class="m-info">
+          <h3>24/7</h3>
+          <span>Dedicated Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ঠিক এখান থেকেই আপনার পুরনো ধাপ ২ (OUR SERVICES), ধাপ ৩ ও ধাপ ৪ আগের মতোই থাকবে -->
+
+
+
+    <!-- OUR SERVICES সেকশন -->
+  <section id="services">
+    <div class="section-header">
+      <h2>Our Services</h2>
+    </div>
+
+    <!-- ৩টি স্লাইডিং ছবির জায়গা (Realme P4x ফুল স্ক্রিন চওড়া ও উঁচু) -->
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="service1.jpg" alt="Add Service Photo 1">
+        <span class="slide-badge">Slide 1 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="service2.jpg" alt="Add Service Photo 2">
+        <span class="slide-badge">Slide 2 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="service3.jpg" alt="Add Service Photo 3">
+        <span class="slide-badge">Slide 3 / 3</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <div class="section-subtitle">Digital Solutions for Everyone</div>
+      <p class="section-desc">We provide affordable digital services to help your institution and business grow.</p>
+
+      <ul class="feature-list">
+        <li><strong>Web Development</strong> – Modern websites for schools, madrasas and businesses.</li>
+        <li><strong>App Development</strong> – Android, iOS and management apps.</li>
+        <li><strong>Graphic Design</strong> – Logos, posters, banners and social media designs.</li>
+        <li><strong>E-commerce Solutions</strong> – Online stores and shopping systems.</li>
+        <li><strong>UI/UX Design</strong> – Modern and user-friendly designs.</li>
+        <li><strong>Digital Marketing</strong> – Online promotion and brand growth.</li>
+        <li><strong>Website Maintenance</strong> – Updates, bug fixing and technical support.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OUR PORTFOLIO সেকশন -->
+  <section id="portfolio" style="background-color: #f8fafc;">
+    <div class="section-header">
+      <h2>Our Portfolio</h2>
+    </div>
+
+    <!-- প্রথমে ৩টি স্লাইডিং ছবির জায়গা -->
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="portfolio1.jpg" alt="Add Portfolio Photo 1">
+        <span class="slide-badge">Slide 1 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="portfolio2.jpg" alt="Add Portfolio Photo 2">
+        <span class="slide-badge">Slide 2 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="portfolio3.jpg" alt="Add Portfolio Photo 3">
+        <span class="slide-badge">Slide 3 / 3</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <div class="section-subtitle">Our Recent Work</div>
+      <p class="section-desc">Explore our website demos, app designs and creative projects.</p>
+
+      <!-- ======================================================= -->
+      <!-- আপনার প্রজেক্টের লিংক যোগ করার খালি বক্স (নিচে লিংক পেস্ট করুন) -->
+      <!-- ======================================================= -->
+      <div style="background-color: #0A192F; padding: 25px 20px; border-radius: 12px; margin: 20px 0 30px 0; text-align: center; border: 2px dashed #FF6B00;">
+        <h3 style="color: #FF6B00; font-size: 18px; margin-bottom: 8px;">Live Project & Demo Links</h3>
+        <p style="color: #ccd6f6; font-size: 13px; margin-bottom: 15px;">Click below to visit our live websites & apps</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <!-- নিচের href="#" এর # মুছে আপনার ওয়েবসাইটের লিংক বসান -->
+          <a href="#" target="_blank" style="background-color: #FF6B00; color: #fff; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">🔗 Project Link 1 (Add Your Link Here)</a>
+          <a href="#" target="_blank" style="background-color: #112240; color: #fff; border: 1px solid #FF6B00; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">🔗 Project Link 2 (Add Your Link Here)</a>
+          <a href="#" target="_blank" style="background-color: #112240; color: #fff; border: 1px solid #FF6B00; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 14px;">🔗 Project Link 3 (Add Your Link Here)</a>
+        </div>
+      </div>
+      <!-- ======================================================= -->
+    </div>
+
+    <!-- লিংক বক্সের পর গ্রাফিক ডিজাইন ও অন্যান্য কাজের জন্য আরও ৪টি স্লাইডিং ছবির জায়গা -->
+    <div class="section-content" style="margin-bottom: 12px;">
+      <p style="text-align: center; font-weight: 700; color: #0A192F; font-size: 16px;">Graphic Design & Creative Showcase</p>
+    </div>
+
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="graphic1.jpg" alt="Add Graphic Design 1">
+        <span class="slide-badge">Design 1 / 4 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="graphic2.jpg" alt="Add Graphic Design 2">
+        <span class="slide-badge">Design 2 / 4 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="graphic3.jpg" alt="Add Graphic Design 3">
+        <span class="slide-badge">Design 3 / 4 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="graphic4.jpg" alt="Add Graphic Design 4">
+        <span class="slide-badge">Design 4 / 4</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <p style="text-align: center; font-size: 18px; font-weight: 700; color: #FF6B00; margin-top: 10px;">Your Next Project Could Be Here!</p>
+    </div>
+  </section>
+    <!-- OUR MISSION সেকশন -->
+  <section id="mission">
+    <div class="section-header">
+      <h2>Our Mission</h2>
+    </div>
+
+    <!-- ৩টি স্লাইডিং ছবির জায়গা -->
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="mission1.jpg" alt="Add Mission Photo 1">
+        <span class="slide-badge">Slide 1 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="mission2.jpg" alt="Add Mission Photo 2">
+        <span class="slide-badge">Slide 2 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="mission3.jpg" alt="Add Mission Photo 3">
+        <span class="slide-badge">Slide 3 / 3</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <div class="section-subtitle">Making Digital Services Affordable for Everyone.</div>
+      <p class="section-desc">We aim to bring schools, madrasas, institutions and local businesses into the digital world.</p>
+      <p class="section-desc">Our mission is to support our community through affordable technology and quality digital services.</p>
+      <p style="text-align: center; font-size: 18px; font-weight: 700; color: #0A192F; margin-top: 15px;">Let's Build a Digital Future Together!</p>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US? সেকশন -->
+  <section id="why-us" style="background-color: #f8fafc;">
+    <div class="section-header">
+      <h2>Why Choose Us?</h2>
+    </div>
+
+    <!-- ৩টি স্লাইডিং ছবির জায়গা -->
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="why1.jpg" alt="Add Why Choose Us Photo 1">
+        <span class="slide-badge">Slide 1 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="why2.jpg" alt="Add Why Choose Us Photo 2">
+        <span class="slide-badge">Slide 2 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="why3.jpg" alt="Add Why Choose Us Photo 3">
+        <span class="slide-badge">Slide 3 / 3</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <div class="section-subtitle">Your Growth Is Our Priority.</div>
+
+      <ul class="feature-list">
+        <li><strong>Affordable Prices</strong> – Services within your budget.</li>
+        <li><strong>Quality Work</strong> – Clean and professional results.</li>
+        <li><strong>Modern Design</strong> – Attractive and mobile-friendly.</li>
+        <li><strong>Friendly Support</strong> – Help whenever you need it.</li>
+        <li><strong>Local Commitment</strong> – Supporting our local community.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFER সেকশন -->
+  <section id="offer" style="background-color: #0A192F; color: #ffffff;">
+    <div class="section-header">
+      <h2 style="color: #ffffff;">Special Offer</h2>
+    </div>
+
+    <!-- ৩টি স্লাইডিং ছবির জায়গা -->
+    <div class="photo-slider">
+      <div class="slide-item">
+        <img src="offer1.jpg" alt="Add Special Offer Banner 1">
+        <span class="slide-badge">Offer 1 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="offer2.jpg" alt="Add Special Offer Banner 2">
+        <span class="slide-badge">Offer 2 / 3 (Swipe →)</span>
+      </div>
+      <div class="slide-item">
+        <img src="offer3.jpg" alt="Add Special Offer Banner 3">
+        <span class="slide-badge">Offer 3 / 3</span>
+      </div>
+    </div>
+
+    <div class="section-content">
+      <div style="background-color: #112240; border: 2px solid #FF6B00; border-radius: 14px; padding: 25px 20px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.4);">
+        <span style="background-color: #FF6B00; color: #ffffff; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; display: inline-block; margin-bottom: 15px;">LIMITED TIME OFFER</span>
+        
+        <h3 style="font-size: 26px; font-weight: 800; color: #FF6B00; margin-bottom: 12px;">70% OFF – Special Local Offer!</h3>
+        
+        <p style="font-size: 16px; color: #e0e6ed; margin-bottom: 12px; line-height: 1.6;">We want to make our local community digitally stronger.</p>
+        <p style="font-size: 15px; color: #ccd6f6; margin-bottom: 18px; line-height: 1.6;">That's why we are offering up to <strong>70% OFF</strong> on selected digital services for local schools, madrasas, institutions and small businesses.</p>
+        
+        <p style="font-size: 18px; font-weight: 700; color: #38bdf8; margin-bottom: 18px;">Let's Make Our Local Community Digital!</p>
+
+        <a href="#contact" class="btn-primary" style="display: inline-block; margin-bottom: 15px;">Claim 70% Offer Now</a>
+
+        <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">Terms and conditions apply. Offer available on selected services.</p>
+      </div>
+    </div>
+  </section>
+    <!-- CONTACT US সেকশন -->
+  <section id="contact" style="background-color: #ffffff;">
+    <div class="section-header">
+      <h2>Contact Us</h2>
+    </div>
+
+    <div class="section-content">
+      <div class="section-subtitle">Let's Build Something Great Together!</div>
+      <p class="section-desc">Need a website, mobile app or creative design? We are ready to help.</p>
+
+      <!-- যোগাযোগের তথ্যের বক্স (নিচে ড্যাশের জায়গায় আপনার তথ্য বসাবেন) -->
+      <div style="background-color: #f8fafc; border: 2px dashed #FF6B00; border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+        <h3 style="color: #0A192F; font-size: 18px; margin-bottom: 15px; text-align: center;">Contact Information</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #1f2937;">
+          <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border-left: 4px solid #0A192F;">
+            <strong>📞 Phone:</strong> <span>----------------------------</span>
+          </div>
+          <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border-left: 4px solid #25D366;">
+            <strong>💬 WhatsApp:</strong> <span>----------------------------</span>
+          </div>
+          <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border-left: 4px solid #FF6B00;">
+            <strong>✉️ Email:</strong> <span>----------------------------</span>
+          </div>
+          <div style="background: #ffffff; padding: 10px 14px; border-radius: 8px; border-left: 4px solid #38bdf8;">
+            <strong>📍 Location:</strong> <span>----------------------------</span>
+          </div>
+        </div>
+
+        <!-- সরাসরি হোয়াটসঅ্যাপ বাটন (নিচের 91XXXXXXXXXX এর জায়গায় আপনার নম্বর বসাবেন) -->
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="https://wa.me" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 10px; background-color: #25D366; color: #ffffff; padding: 14px 20px; border-radius: 8px; text-decoration: none; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- প্রজেক্ট ডিটেইলস পাঠানোর ফর্ম -->
+      <div style="background-color: #0A192F; color: #ffffff; padding: 25px 20px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
+        <h3 style="color: #FF6B00; font-size: 20px; text-align: center; margin-bottom: 18px;">Send Us Your Project Details</h3>
+
+        <form id="projectForm" onsubmit="submitForm(event)" style="display: flex; flex-direction: column; gap: 14px;">
+          <input type="text" placeholder="Your Name" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+          
+          <input type="tel" placeholder="Phone Number" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+          
+          <input type="email" placeholder="Email Address" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+          
+          <select required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; background-color: #ffffff; color: #333;">
+            <option value="" disabled selected>Select Service</option>
+            <option value="Web Development">Web Development</option>
+            <option value="App Development">App Development</option>
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="E-commerce Solutions">E-commerce Solutions</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Website Maintenance">Website Maintenance</option>
+          </select>
+
+          <textarea rows="4" placeholder="Project Details..." required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; resize: vertical;"></textarea>
+
+          <button type="submit" style="background-color: #FF6B00; color: #ffffff; padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 5px;">Submit Your Request</button>
+        </form>
+
+        <p id="formMessage" style="text-align: center; color: #38bdf8; font-size: 14px; font-weight: 600; margin-top: 15px;">We will contact you soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER সেকশন -->
+  <footer style="background-color: #060f1e; color: #ffffff; text-align: center; padding: 45px 5% 85px 5%;">
+    <h3 style="font-size: 24px; font-weight: 800; color: #FF6B00; margin-bottom: 6px;">JR Digital Hub</h3>
+    <p style="font-size: 15px; color: #e0e6ed; margin-bottom: 12px;">Your Trusted Digital Partner.</p>
+    
+    <p style="font-size: 13px; color: #38bdf8; font-weight: 600; margin-bottom: 20px;">
+      Web Development | App Development | Graphic Design | Digital Solutions
+    </p>
+
+    <div style="margin-bottom: 20px; font-size: 13px;">
+      <a href="#" style="color: #cbd5e1; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
+      <a href="#" style="color: #cbd5e1; text-decoration: none; margin: 0 8px;">Terms & Conditions</a> |
+      <a href="#contact" style="color: #cbd5e1; text-decoration: none; margin: 0 8px;">Contact Us</a>
+    </div>
+
+    <p style="font-size: 13px; color: #94a3b8; margin-bottom: 25px;">
+      © 2026 JR Digital Hub. All Rights Reserved.
+    </p>
+
+    <!-- একদম নিচে গোল লোগো ও Designed & developed by ব্যাজ -->
+    <div style="display: inline-flex; align-items: center; gap: 10px; background-color: #112240; border: 1px solid #FF6B00; padding: 6px 16px 6px 6px; border-radius: 50px; max-width: 100%;">
+      <div style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #FF6B00; overflow: hidden; background-color: #0A192F; flex-shrink: 0; display: flex; justify-content: center; align-items: center;">
+        <img src="endlogo.png" alt="JR" style="width: 100%; height: 100%; object-fit: cover; color: #fff; font-size: 10px;">
+      </div>
+      <span style="font-size: 12px; color: #f8fafc; font-weight: 500; text-align: left;">
+        Designed & developed by <strong style="color: #FF6B00;">JIABUR RAHMAN</strong>
+      </span>
+    </div>
+  </footer>
+
+  <!-- স্ক্রিনের নিচে ডান কোণায় ভাসমান WhatsApp বাটন (এখানেও 91XXXXXXXXXX এর জায়গায় নম্বর বসাবেন) -->
+  <a href="https://wa.me" target="_blank" style="position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background-color: #25D366; border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.35); z-index: 999;">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+
+  <!-- মেনু এবং ফর্ম সাবমিট কাজ করার জন্য JavaScript -->
+  <script>
+    function toggleMenu() {
+      var menu = document.getElementById("nav-menu");
+      menu.classList.toggle("active");
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      var msg = document.getElementById("formMessage");
+      msg.style.color = "#4ade80";
+      msg.innerText = "Thank you! Your request has been received. We will contact you soon.";
+      document.getElementById("projectForm").reset();
+    }
+  </script>
+
+</body>
+</html>
