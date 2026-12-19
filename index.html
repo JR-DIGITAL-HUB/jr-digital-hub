@@ -760,14 +760,14 @@
       <div style="background-color: #0A192F; color: #ffffff; padding: 25px 20px; border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);">
         <h3 style="color: #FF6B00; font-size: 20px; text-align: center; margin-bottom: 18px;">Send Us Your Project Details</h3>
 
-        <form id="projectForm" onsubmit="submitForm(event)" style="display: flex; flex-direction: column; gap: 14px;">
-          <input type="text" placeholder="Your Name" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+         <form id="projectForm" onsubmit="submitForm(event)" style="display: flex; flex-direction: column; gap: 14px;">
+          <input type="text" id="clientName" placeholder="Your Name" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
           
-          <input type="tel" placeholder="Phone Number" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+          <input type="tel" id="clientPhone" placeholder="Phone Number" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
           
-          <input type="email" placeholder="Email Address" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
+          <input type="email" id="clientEmail" placeholder="Email Address" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none;">
           
-          <select required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; background-color: #ffffff; color: #333;">
+          <select id="clientService" required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; background-color: #ffffff; color: #333;">
             <option value="" disabled selected>Select Service</option>
             <option value="Web Development">Web Development</option>
             <option value="App Development">App Development</option>
@@ -778,10 +778,11 @@
             <option value="Website Maintenance">Website Maintenance</option>
           </select>
 
-          <textarea rows="4" placeholder="Project Details..." required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; resize: vertical;"></textarea>
+          <textarea id="clientDetails" rows="4" placeholder="Project Details..." required style="padding: 12px; border-radius: 6px; border: none; font-size: 15px; outline: none; resize: vertical;"></textarea>
 
-          <button type="submit" style="background-color: #FF6B00; color: #ffffff; padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 5px;">Submit Your Request</button>
+          <button type="submit" style="background-color: #FF6B00; color: #ffffff; padding: 14px; border: none; border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 5px;">Send Details on WhatsApp</button>
         </form>
+        
 
         <p id="formMessage" style="text-align: center; color: #38bdf8; font-size: 14px; font-weight: 600; margin-top: 15px;">We will contact you soon.</p>
       </div>
@@ -832,13 +833,38 @@
       menu.classList.toggle("active");
     }
 
-    function submitForm(event) {
+      function submitForm(event) {
       event.preventDefault();
+      
+      var name = document.getElementById("clientName").value;
+      var phone = document.getElementById("clientPhone").value;
+      var email = document.getElementById("clientEmail").value;
+      var service = document.getElementById("clientService").value;
+      var details = document.getElementById("clientDetails").value;
+
+      var whatsappNumber = "918134825621";
+
+      var message = "*New Project Inquiry - JR Digital Hub*%0A%0A"
+        + "*Name:* " + encodeURIComponent(name) + "%0A"
+        + "*Phone:* " + encodeURIComponent(phone) + "%0A"
+        + "*Email:* " + encodeURIComponent(email) + "%0A"
+        + "*Service:* " + encodeURIComponent(service) + "%0A"
+        + "*Project Details:* " + encodeURIComponent(details);
+
+              var whatsappURL = "https://api.whatsapp." + "com/send?phone=" + whatsappNumber + "&text=" + message;
+              
+           
+      "https://wa.me/918134825621" + whatsappNumber + "?text=" + message;
+
       var msg = document.getElementById("formMessage");
       msg.style.color = "#4ade80";
-      msg.innerText = "Thank you! Your request has been received. We will contact you soon.";
+      msg.innerText = "Opening WhatsApp to send your details...";
+
+      window.open(whatsappURL, "_blank");
       document.getElementById("projectForm").reset();
     }
+    
+    
      // সবগুলো ফটো স্লাইডার প্রতি ৩ সেকেন্ড পরপর অটোমেটিক চলার কোড
     setInterval(function() {
       var sliders = document.querySelectorAll('.photo-slider');
